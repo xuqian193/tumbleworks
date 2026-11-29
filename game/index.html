@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleworks — a physics sandbox</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #1c2228; font-family: system-ui, -apple-system, sans-serif; }
+  #wrap { width: 1280px; margin: 0 auto; }
+  canvas { display: block; width: 1280px; height: 720px; background: #8ec9e8; cursor: crosshair; }
+  #controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 10px 4px 16px; }
+  #controls button {
+    background: #2c3844; color: #fff; border: 1px solid #4a5a68; border-radius: 8px;
+    padding: 8px 14px; font-size: 14px; cursor: pointer;
+  }
+  #controls button:hover { background: #3a4a58; }
+  #controls button.active { background: #e8b93c; color: #1c2228; border-color: #e8b93c; font-weight: 700; }
+  #controls button:disabled { opacity: 0.45; cursor: default; }
+  #controls .sep { width: 1px; height: 24px; background: #4a5a68; margin: 0 4px; }
+  #controls .hint { color: #9fb0bd; font-size: 13px; margin-left: auto; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div id="controls">
+    <button id="mode-sandbox" class="active">Sandbox</button>
+    <button id="mode-bridge">Bridge the Gap</button>
+    <button id="mode-tower">Tower Up</button>
+    <button id="mode-knockdown">Knockdown</button>
+    <span class="sep"></span>
+    <button id="btn-drive" disabled>▶ Drive the cart</button>
+    <button id="btn-play">▶ Play</button>
+    <button id="btn-clear">Clear build</button>
+    <span class="sep"></span>
+    <button id="btn-domino">Domino run</button>
+    <button id="btn-catapult">Catapult</button>
+    <span class="sep"></span>
+    <button id="btn-stress">Stress overlay</button>
+    <button id="btn-mute">🔊 Sound</button>
+    <span class="hint">Keys: 1–9 tools · Space play/pause · R rotate · G grid · S stress · M mute · Tab next mode</span>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
